@@ -1,0 +1,93 @@
+\documentclass[lang=en,11pt]{elegantbook}
+
+\title{Sequences and Convergence}
+\subtitle{First steps in real analysis}
+\author{R. Cauchy}
+\institute{School of Mathematical Sciences}
+\date{June 10, 2026}
+\version{1.0}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\mainmatter
+
+\chapter{Limits of Sequences}
+
+\section{Convergence}
+
+\begin{definition}{Convergent Sequence}{def:conv}
+  A sequence $(a_n)_{n \geq 1}$ of real numbers \textbf{converges} to a limit
+  $L \in \mathbb{R}$ if for every $\varepsilon > 0$ there exists $N \in \mathbb{N}$
+  such that
+  \[
+    n \geq N \implies |a_n - L| < \varepsilon.
+  \]
+  We then write $\lim_{n \to \infty} a_n = L$.
+\end{definition}
+
+\begin{example}
+  The sequence $a_n = \frac{1}{n}$ converges to $0$: given $\varepsilon > 0$,
+  choose $N > \frac{1}{\varepsilon}$, so that $n \geq N$ gives
+  $\left| \frac{1}{n} \right| \leq \frac{1}{N} < \varepsilon$.
+\end{example}
+
+\begin{theorem}{Uniqueness of Limits}{thm:unique}
+  If $a_n \to L$ and $a_n \to M$, then $L = M$.
+\end{theorem}
+
+\begin{proof}
+  Suppose $L \neq M$ and set $\varepsilon = \frac{|L - M|}{2} > 0$. For large $n$,
+  $|a_n - L| < \varepsilon$ and $|a_n - M| < \varepsilon$, so by the triangle
+  inequality $|L - M| \leq |a_n - L| + |a_n - M| < |L - M|$, a contradiction.
+\end{proof}
+
+\section{The Cauchy Criterion}
+
+\begin{definition}{Cauchy Sequence}{def:cauchy}
+  $(a_n)$ is a \textbf{Cauchy sequence} if for every $\varepsilon > 0$ there is
+  an $N$ such that $m, n \geq N$ implies $|a_n - a_m| < \varepsilon$.
+\end{definition}
+
+\begin{theorem}{Completeness of $\mathbb{R}$}{thm:complete}
+  A sequence of real numbers converges if and only if it is Cauchy.
+\end{theorem}
+
+\begin{remark}
+  Completeness is exactly what distinguishes $\mathbb{R}$ from $\mathbb{Q}$:
+  the sequence of decimal truncations of $\sqrt{2}$ is Cauchy in $\mathbb{Q}$ but
+  has no rational limit.
+\end{remark}
+
+\begin{note}
+  The Cauchy criterion lets you prove convergence without knowing the limit in
+  advance --- often the only practical option.
+\end{note}
+
+\section{Limit Laws}
+
+\begin{proposition}{Algebra of Limits}{prop:laws}
+  If $a_n \to A$ and $b_n \to B$, then as $n \to \infty$:
+  \begin{align}
+    a_n + b_n &\to A + B, \\
+    a_n \, b_n &\to A \, B, \\
+    \frac{a_n}{b_n} &\to \frac{A}{B} \quad (B \neq 0).
+  \end{align}
+\end{proposition}
+
+\begin{exercise}
+  Prove that if $a_n \to A$ then $|a_n| \to |A|$. Is the converse true?
+\end{exercise}
+
+\begin{problem}
+  Let $a_1 = 1$ and $a_{n+1} = \frac{1}{2}\left(a_n + \frac{2}{a_n}\right)$.
+  Show that $(a_n)$ is decreasing, bounded below, and find its limit.
+\end{problem}
+
+\begin{conclusion}
+  Convergence is an $\varepsilon$--$N$ game; the Cauchy criterion and the limit
+  laws turn it into something you can compute with.
+\end{conclusion}
+
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[lang=en,11pt]{elegantbook}
+
+\title{Eigenvalues and Eigenvectors}
+\subtitle{A short chapter on the spectral theory of matrices}
+\author{A. Linear}
+\institute{Department of Mathematics}
+\date{June 10, 2026}
+\version{1.0}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\mainmatter
+
+\chapter{The Eigenvalue Problem}
+
+\section{Definitions}
+
+\begin{definition}{Eigenvalue and Eigenvector}{def:eigen}
+  Let $A \in \mathbb{C}^{n \times n}$. A scalar $\lambda \in \mathbb{C}$ is an
+  \textbf{eigenvalue} of $A$ if there exists a nonzero vector $v \in \mathbb{C}^n$,
+  called an \textbf{eigenvector}, such that
+  \[
+    A v = \lambda v.
+  \]
+\end{definition}
+
+\begin{note}
+  Eigenvectors are never the zero vector, but $\lambda = 0$ is allowed: it
+  corresponds to a nontrivial null space.
+\end{note}
+
+\section{The Characteristic Polynomial}
+
+\begin{definition}{Characteristic Polynomial}{def:charpoly}
+  The characteristic polynomial of $A$ is
+  \[
+    p_A(\lambda) = \det(\lambda I - A).
+  \]
+\end{definition}
+
+\begin{theorem}{Eigenvalues are Roots}{thm:roots}
+  $\lambda$ is an eigenvalue of $A$ if and only if $p_A(\lambda) = 0$.
+\end{theorem}
+
+\begin{proof}
+  $A v = \lambda v$ for some $v \neq 0$ exactly when $(\lambda I - A)v = 0$ has a
+  nontrivial solution, i.e. when $\lambda I - A$ is singular, i.e. when
+  $\det(\lambda I - A) = 0$.
+\end{proof}
+
+\begin{example}
+  For $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ we have
+  \[
+    p_A(\lambda) = (\lambda - 2)^2 - 1 = (\lambda - 1)(\lambda - 3),
+  \]
+  so the eigenvalues are $\lambda_1 = 1$ and $\lambda_2 = 3$.
+\end{example}
+
+\section{Diagonalization}
+
+\begin{theorem}{Spectral Theorem (Symmetric Case)}{thm:spectral}
+  Every real symmetric matrix $A = A^\top$ is orthogonally diagonalizable:
+  there exists an orthogonal matrix $Q$ and a diagonal matrix $\Lambda$ with
+  \[
+    A = Q \Lambda Q^\top, \qquad Q^\top Q = I.
+  \]
+\end{theorem}
+
+\begin{corollary}{Real Spectrum}{cor:realspec}
+  The eigenvalues of a real symmetric matrix are all real.
+\end{corollary}
+
+A useful computation expands the determinant cofactor by cofactor:
+\begin{align}
+  \det(\lambda I - A)
+    &= \prod_{i=1}^{n} (\lambda - \lambda_i) \\
+    &= \lambda^n - (\operatorname{tr} A)\,\lambda^{n-1} + \cdots + (-1)^n \det A.
+\end{align}
+
+\begin{exercise}
+  Diagonalize $B = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}$ and use it to
+  compute $B^{10}$.
+\end{exercise}
+
+\begin{conclusion}
+  Eigenvalues encode how a linear map stretches space along invariant
+  directions; diagonalization makes repeated application trivial to analyze.
+\end{conclusion}
+
+\end{document}

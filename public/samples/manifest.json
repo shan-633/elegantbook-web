@@ -1,0 +1,22 @@
+[
+  {
+    "file": "elegant-intro.tex",
+    "label": "Welcome · ElegantBook Tour",
+    "description": "Every supported environment at a glance"
+  },
+  {
+    "file": "linear-algebra.tex",
+    "label": "Linear Algebra · Eigenvalues",
+    "description": "Matrices, eigenvalues and spectral theorems"
+  },
+  {
+    "file": "real-analysis.tex",
+    "label": "Real Analysis · Sequences",
+    "description": "Limits, convergence proofs and exercises"
+  },
+  {
+    "file": "elegant-cn.tex",
+    "label": "中文示例 · ElegantBook (cn)",
+    "description": "Chinese ElegantBook — lang=cn label switching"
+  }
+]

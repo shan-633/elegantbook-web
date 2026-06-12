@@ -1,0 +1,140 @@
+\documentclass[lang=en,11pt]{elegantbook}
+
+\title{An Elegant \LaTeX{} Template for Books}
+\subtitle{A guided tour of the ElegantBook environments}
+\author{Ethan Deng \& Liam Huang}
+\institute{Elegant\LaTeX{} Program}
+\date{June 10, 2026}
+\version{4.7}
+\cover{cover.jpg}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Getting Started}
+
+This preview renders a practical subset of \LaTeX{} and the custom environments
+that ElegantBook defines on top of \texttt{tcolorbox}. Inline mathematics such as
+$e^{i\pi} + 1 = 0$ is rendered with KaTeX, and so are display equations:
+\[
+  \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}.
+\]
+
+\begin{introduction}
+  \item The colored, numbered boxes for theorems and definitions
+  \item Hint boxes such as notes and remarks
+  \item Lists, figures, quotations and code blocks
+  \item Inline and display mathematics
+\end{introduction}
+
+\section{Theorem-like Environments}
+
+ElegantBook numbers theorem-class environments \emph{within the chapter}. Each
+family keeps its own counter, so definitions and theorems are numbered
+independently.
+
+\begin{definition}{Metric Space}{def:metric}
+  A \textbf{metric space} is a pair $(X, d)$ where $X$ is a set and
+  $d : X \times X \to \mathbb{R}_{\geq 0}$ satisfies, for all $x, y, z \in X$:
+  \begin{enumerate}
+    \item $d(x, y) = 0 \iff x = y$;
+    \item $d(x, y) = d(y, x)$;
+    \item $d(x, z) \leq d(x, y) + d(y, z)$.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}{Pythagorean Theorem}{thm:pyth}
+  In a right triangle with legs $a$, $b$ and hypotenuse $c$,
+  \[
+    a^2 + b^2 = c^2.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Place four copies of the triangle inside a square of side $a + b$. Comparing
+  the total area with the area of the inner square of side $c$ gives
+  $(a+b)^2 = 4 \cdot \tfrac{1}{2}ab + c^2$, which simplifies to $a^2 + b^2 = c^2$.
+\end{proof}
+
+\begin{proposition}{Triangle Inequality}{prop:tri}
+  For all vectors $u, v$ in an inner-product space,
+  $\lVert u + v \rVert \leq \lVert u \rVert + \lVert v \rVert$.
+\end{proposition}
+
+\section{Hints, Notes and Conclusions}
+
+\begin{note}
+  Notes have no number and use a lighter callout style. They are good for
+  asides and reminders, for example: KaTeX supports most of \texttt{amsmath}.
+\end{note}
+
+\begin{remark}
+  A remark begins with a bold label and reads like an ordinary paragraph.
+\end{remark}
+
+\begin{conclusion}
+  Use theorem boxes for formal statements and callouts for commentary.
+\end{conclusion}
+
+\chapter{Examples and Exercises}
+
+\begin{example}
+  Solve $2x + 6 = 0$. Subtracting $6$ and dividing by $2$ gives $x = -3$.
+\end{example}
+
+\begin{exercise}
+  Show that the function $f(x) = x^3$ is strictly increasing on $\mathbb{R}$.
+\end{exercise}
+
+\begin{problem}
+  Let $A$ be an $n \times n$ matrix. Prove that $\det(A^\top) = \det(A)$.
+\end{problem}
+
+\section{Aligned Mathematics}
+
+Multi-line derivations use the \texttt{align} environment:
+\begin{align}
+  (a+b)^2 &= (a+b)(a+b) \\
+          &= a^2 + ab + ba + b^2 \\
+          &= a^2 + 2ab + b^2.
+\end{align}
+
+\section{Lists, Quotes and Code}
+
+A description list maps terms to explanations:
+\begin{description}
+  \item[Scalar] a single number, e.g. $\lambda \in \mathbb{R}$.
+  \item[Vector] an element of $\mathbb{R}^n$.
+  \item[Matrix] a rectangular array of numbers.
+\end{description}
+
+\begin{quote}
+  ``Mathematics is the art of giving the same name to different things.''
+  --- Henri Poincar\'e
+\end{quote}
+
+A verbatim block is shown as-is, with no math processing:
+\begin{verbatim}
+def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+\end{verbatim}
+
+\section{Figures}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.5\textwidth]{spectrum.png}
+  \caption{A placeholder for an embedded figure.}
+\end{figure}
+
+That concludes the tour. Switch to the \textbf{Source} tab and edit any line ---
+only the blocks you change are re-rendered.
+
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[lang=cn,11pt]{elegantbook}
+
+\title{优雅的 \LaTeX{} 书籍模板}
+\subtitle{ElegantBook 中文示例}
+\author{张三 \& 李四}
+\institute{数学系}
+\date{2026 年 6 月 10 日}
+\version{1.0}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\mainmatter
+
+\chapter{开始}
+
+本文档是一个中文 ElegantBook 示例。行内数学公式如 $e^{i\pi} + 1 = 0$ 由
+KaTeX 渲染，行间公式也是如此：
+\[
+  \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}.
+\]
+
+\begin{introduction}
+  \item 彩色、带编号的定理与定义框
+  \item 注记、笔记等提示框
+  \item 列表、图片、引用与代码块
+\end{introduction}
+
+\section{定义与定理}
+
+\begin{definition}{度量空间}{def:metric}
+  \textbf{度量空间} 是一个二元组 $(X, d)$，其中 $X$ 是集合，
+  $d : X \times X \to \mathbb{R}_{\geq 0}$ 满足三角不等式。
+\end{definition}
+
+\begin{theorem}{勾股定理}{thm:pyth}
+  在直角三角形中，设两条直角边为 $a$、$b$，斜边为 $c$，则
+  \[
+    a^2 + b^2 = c^2.
+  \]
+\end{theorem}
+
+\begin{proof}
+  将四个全等的直角三角形拼成边长为 $a+b$ 的正方形即可证明。
+\end{proof}
+
+\begin{example}
+  解方程 $2x + 6 = 0$：两边减去 $6$ 再除以 $2$，得 $x = -3$。
+\end{example}
+
+\begin{note}
+  KaTeX 支持大多数 \texttt{amsmath} 命令，中文文本会自动回退到中文字体。
+\end{note}
+
+\end{document}
